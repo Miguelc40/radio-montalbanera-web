@@ -4,6 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radio Montalbanera 94.5 FM | ¡La señal que te conecta!</title>
+    <meta name="description" content="Radio Montalbanera 94.5 FM - ¡La señal que te conecta! Escucha nuestra señal en vivo las 24 horas desde Montalbán, Carabobo, vota en el Top 10 Musical y envía tu saludo a cabina.">
+    <link rel="canonical" href="https://radiomontalbanera.com/">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://radiomontalbanera.com/">
+    <meta property="og:title" content="Radio Montalbanera 94.5 FM | ¡La señal que te conecta!">
+    <meta property="og:description" content="Escucha nuestra señal en vivo las 24 horas desde Montalbán, Carabobo, vota en el Top 10 Musical y envía tu saludo a cabina.">
+    <meta property="og:site_name" content="Radio Montalbanera 94.5 FM">
+    <meta property="og:locale" content="es_VE">
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://radiomontalbanera.com/">
+    <meta name="twitter:title" content="Radio Montalbanera 94.5 FM | ¡La señal que te conecta!">
+    <meta name="twitter:description" content="Escucha nuestra señal en vivo las 24 horas desde Montalbán, Carabobo, vota en el Top 10 Musical y envía tu saludo a cabina.">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1884,7 +1900,7 @@
             box.innerHTML = `
                 <div>
                     <p class="font-bold text-emerald-300">✅ Enviado al muro (${escapeHTML(senderName)})</p>
-                    <p class="text-[11px] text-emerald-100/80">Si WhatsApp no se abrió automáticamente en Google Sites, pulsa el botón:</p>
+                    <p class="text-[11px] text-emerald-100/80">Si WhatsApp no se abrió automáticamente, pulsa el botón:</p>
                 </div>
                 <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 shrink-0">
                     <i class="fa-brands fa-whatsapp text-sm"></i>
@@ -1920,7 +1936,7 @@
                            `👤 *Oyente:* ${name}\n` +
                            `📍 *Sector/Ciudad:* ${sector}\n` +
                            `🎶 *Mensaje al aire:* ${msg}\n\n` +
-                           `_Enviado desde radiomontalbanera945.com_`;
+                           `_Enviado desde radiomontalbanera.com_`;
             const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}`;
 
             showWhatsAppConfirmationBox(waUrl, name);
