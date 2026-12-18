@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Montalbanera 94.5 FM | ¡La señal que te conecta!</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#07090E',
+                            900: '#0D111A',
+                            800: '#151B28',
+                            700: '#1E2738',
+                        },
+                        neon: {
+                            red: '#FF2A54',
+                            orange: '#FF6B2B',
+                            blue: '#00D2FF',
+                            cyan: '#0EA5E9'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-fast': 'pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07090E; }
+        ::-webkit-scrollbar-thumb { background: #1E2738; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #FF2A54; }
+
+        /* Barras del ecualizador animado */
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #FF2A54, #FF6B2B, #00D2FF);
+            height: 20%;
+            transition: height 0.15s ease;
+        }
+        .eq-playing .eq-bar {
+            animation: eqBounce 0.75s ease-in-out infinite alternate;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation-delay: 0.05s; }
+        .eq-playing .eq-bar:nth-child(2) { animation-delay: 0.25s; }
+        .eq-playing .eq-bar:nth-child(3) { animation-delay: 0.10s; }
+        .eq-playing .eq-bar:nth-child(4) { animation-delay: 0.40s; }
+        .eq-playing .eq-bar:nth-child(5) { animation-delay: 0.15s; }
+        .eq-playing .eq-bar:nth-child(6) { animation-delay: 0.35s; }
+        .eq-playing .eq-bar:nth-child(7) { animation-delay: 0.20s; }
+        .eq-playing .eq-bar:nth-child(8) { animation-delay: 0.45s; }
+
+        @keyframes eqBounce {
+            0% { height: 18%; }
+            50% { height: 95%; }
+            100% { height: 35%; }
+        }
+
+        /* Resplandor neón sutil */
+        .glow-red { box-shadow: 0 0 28px rgba(255, 42, 84, 0.35); }
+        .glow-blue { box-shadow: 0 0 24px rgba(0, 210, 255, 0.25); }
+
+        /* Control deslizante de volumen */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: #1E2738;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #00D2FF;
+            margin-top: -5px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-studio-950 text-slate-100 antialiased pb-24 selection:bg-neon-red selection:text-white">
+
+    <!-- ==================== 1. BARRA DE NAVEGACIÓN SUPERIOR (STICKY) ==================== -->
+    <header class="sticky top-0 z-40 bg-studio-950/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3">
+                
+                <!-- Logotipo + Dial 94.5 FM + Indicador EN VIVO -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-neon-red via-neon-orange to-amber-500 flex items-center justify-center text-white shadow-lg glow-red group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-tower-broadcast text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-white">
+                                Radio <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-red to-neon-orange">Montalbanera</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-neon-blue/15 border border-neon-blue/40 text-neon-blue font-display font-extrabold text-xs">
+                                94.5 FM
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-neon-red">
+                                <span class="w-2 h-2 rounded-full bg-neon-red animate-ping"></span>
+                                EN VIVO
+                            </span>
+                            <span class="text-[11px] text-slate-400 hidden sm:inline">· ¡La señal que te conecta!</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
+                    <a href="#inicio" class="hover:text-white transition">Inicio</a>
+                    <a href="#programacion" class="hover:text-white transition">Programación</a>
+                    <a href="#top10" class="hover:text-white transition">Top Musical</a>
+                    <a href="#locutores" class="hover:text-white transition">Locutores</a>
+                    <a href="#publicidad" class="hover:text-white transition">Publicidad / Pauta</a>
+                    <a href="#contacto" class="hover:text-white transition">Contacto</a>
+                </nav>
+
+                <!-- Botones de Acción -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openCabinaModal()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-neon-red to-neon-orange hover:brightness-110 text-white font-bold text-xs sm:text-sm shadow-lg shadow-neon-red/25 transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span class="hidden sm:inline">Pedir Canción / Saludo</span>
+                        <span class="sm:hidden">Cabina</span>
+                    </button>
+
+                    <!-- Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" aria-label="Menú" class="lg:hidden p-2.5 rounded-xl bg-studio-800 border border-white/10 text-slate-200 hover:text-white cursor-pointer">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navegación Desplegable Móvil -->
+            <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-1">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Inicio</a>
+                <a href="#programacion" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Programación</a>
+                <a href="#top10" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Top 10 Musical</a>
+                <a href="#locutores" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Locutores</a>
+                <a href="#publicidad" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Publicidad / Pauta</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-200 hover:bg-studio-800">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION & REPRODUCTOR PRINCIPAL ==================== -->
+    <section id="inicio" class="relative overflow-hidden border-b border-white/10">
+        <!-- Luces ambientales de estudio -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-neon-red/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-neon-blue/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Columna Izquierda: Identidad y Llamado a la Acción -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-neon-blue">
+                        <i class="fa-solid fa-signal"></i>
+                        <span>Transmitiendo desde Montalbán, Carabobo · 94.5 FM</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
+                        Radio Montalbanera <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-red via-neon-orange to-neon-blue">94.5 FM</span>
+                    </h1>
+
+                    <p class="text-xl sm:text-2xl font-display font-bold text-slate-200">
+                        “¡La señal que te conecta!”
+                    </p>
+
+                    <p class="text-slate-400 text-base leading-relaxed max-w-xl">
+                        La mejor selección musical, información local al instante, cultura, turismo y la compañía de nuestras voces en vivo las 24 horas del día para todo el eje occidental de Carabobo y el mundo.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <button onclick="togglePlay()" id="hero-cta-play" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-neon-red to-neon-orange hover:brightness-110 text-white font-display font-bold text-base shadow-xl glow-red transition flex items-center gap-3 cursor-pointer">
+                            <i class="fa-solid fa-play text-lg" id="hero-cta-icon"></i>
+                            <span id="hero-cta-text">Escuchar Señal en Vivo</span>
+                        </button>
+
+                        <button onclick="shareStation()" class="px-5 py-4 rounded-2xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-slate-200 font-semibold text-sm transition flex items-center gap-2.5 cursor-pointer">
+                            <i class="fa-solid fa-share-nodes text-neon-blue"></i>
+                            <span>Compartir Señal</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tarjeta "Al Aire Ahora" + Consola Interactiva -->
+                <div class="lg:col-span-6">
+                    <div class="bg-studio-900/90 backdrop-blur-xl border border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+                        
+                        <!-- Etiqueta superior de estado + Selector de Programa en Vivo -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                            <div class="flex items-center gap-2">
+                                <span id="live-status-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-red/15 border border-neon-red/40 text-neon-red text-xs font-extrabold uppercase tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-neon-red animate-pulse-fast"></span>
+                                    Al Aire Ahora
+                                </span>
+                                <span id="live-mode-badge" class="px-2.5 py-1 rounded-full bg-neon-blue/15 border border-neon-blue/30 text-neon-blue text-[11px] font-bold">
+                                    Auto por hora
+                                </span>
+                            </div>
+                            <span id="live-program-time" class="text-xs font-semibold text-slate-400 bg-studio-800 px-3 py-1 rounded-full border border-white/5">
+                                <i class="fa-regular fa-clock text-neon-orange mr-1"></i> Cargando horario...
+                            </span>
+                        </div>
+
+                        <!-- Selector Manual / Retorno a Automático -->
+                        <div class="mb-5 p-3 rounded-2xl bg-studio-950/70 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                            <label for="live-program-select" class="text-xs font-semibold text-slate-300 flex items-center gap-2 shrink-0">
+                                <i class="fa-solid fa-sliders text-neon-blue"></i>
+                                <span>Programa en vivo:</span>
+                            </label>
+                            <div class="flex items-center gap-2 flex-1 sm:justify-end">
+                                <select id="live-program-select" onchange="handleManualProgramChange(this.value)" class="w-full sm:max-w-xs px-3 py-1.5 rounded-xl bg-studio-800 border border-white/15 text-xs font-semibold text-white focus:outline-none focus:border-neon-blue cursor-pointer">
+                                    <!-- Opciones generadas desde scheduleData -->
+                                </select>
+                                <button type="button" onclick="resetAutoProgramMode()" title="Volver a actualización automática según día y hora" class="px-2.5 py-1.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-[11px] font-bold text-neon-blue shrink-0 transition cursor-pointer">
+                                    Auto
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Información del Programa Actual + Disco Giratorio -->
+                        <div class="flex flex-col sm:flex-row items-center gap-6">
+                            <!-- Carátula animada tipo vinilo / estudio -->
+                            <div class="relative w-32 h-32 sm:w-36 sm:h-36 shrink-0">
+                                <div id="vinyl-disc" class="w-full h-full rounded-full bg-gradient-to-tr from-studio-950 via-studio-800 to-neon-red/40 border-4 border-white/10 shadow-2xl flex items-center justify-center relative">
+                                    <div class="w-24 h-24 rounded-full border border-white/10 flex items-center justify-center">
+                                        <div class="w-14 h-14 rounded-full bg-gradient-to-br from-neon-red to-neon-orange flex flex-col items-center justify-center text-white shadow-inner">
+                                            <span class="font-display font-black text-xs leading-none">94.5</span>
+                                            <span class="text-[8px] font-bold tracking-widest uppercase">FM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-neon-blue text-studio-950 flex items-center justify-center shadow-lg font-bold text-sm">
+                                    <i class="fa-solid fa-headphones"></i>
+                                </span>
+                            </div>
+
+                            <!-- Detalles del Programa -->
+                            <div class="text-center sm:text-left space-y-2 flex-1">
+                                <p id="live-program-label" class="text-xs font-bold uppercase tracking-widest text-neon-blue">Programa en Vivo</p>
+                                <h2 id="live-program-title" class="font-display text-2xl sm:text-3xl font-black text-white leading-tight">
+                                    Disfruta la música
+                                </h2>
+                                <p id="live-program-host-row" class="text-sm text-slate-300 font-medium">
+                                    Conducción: <span id="live-program-host" class="text-white font-bold">Radio Montalbanera 94.5 FM</span>
+                                </p>
+                                <p id="live-program-desc" class="text-xs text-slate-400 leading-relaxed">
+                                    Selección musical continua en Radio Montalbanera 94.5 FM.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Banner de "Sonando Ahora" + Ecualizador Animado -->
+                        <div class="mt-6 p-4 rounded-2xl bg-studio-950/90 border border-white/10 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5 min-w-0">
+                                <button onclick="togglePlay()" aria-label="Reproducir o pausar" class="w-12 h-12 rounded-xl bg-neon-red hover:bg-neon-orange text-white flex items-center justify-center shrink-0 shadow-lg transition cursor-pointer">
+                                    <i class="fa-solid fa-play text-lg" id="card-play-icon"></i>
+                                </button>
+                                <div class="min-w-0">
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-neon-orange block">Sonando Ahora en 94.5 FM</span>
+                                    <p id="now-playing-track" class="font-display font-bold text-sm sm:text-base text-white truncate">
+                                        Radio Montalbanera 94.5 FM · Señal en Vivo
+                                    </p>
+                                    <p id="stream-status-text" class="text-xs text-slate-400">Listo para conectar · Señal Digital HTTPS</p>
+                                </div>
+                            </div>
+
+                            <!-- Visualizador Ecualizador -->
+                            <div id="main-equalizer" class="flex items-end gap-1 h-9 px-2 shrink-0" aria-hidden="true">
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                                <div class="eq-bar"></div>
+                            </div>
+                        </div>
+
+                        <!-- Control de Volumen Integrado -->
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+                            <div class="flex items-center gap-2.5 flex-1 min-w-[180px]">
+                                <button onclick="toggleMute()" class="text-slate-300 hover:text-neon-blue transition cursor-pointer" title="Silenciar">
+                                    <i class="fa-solid fa-volume-high text-sm" id="card-vol-icon"></i>
+                                </button>
+                                <input type="range" id="card-volume-slider" min="0" max="100" value="75" oninput="setVolume(this.value)" class="w-full max-w-[180px]">
+                                <span id="vol-percentage" class="font-mono text-slate-300 w-9">75%</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="reconnectStream()" class="text-slate-300 hover:text-neon-orange font-semibold flex items-center gap-1 cursor-pointer" title="Reconectar señal">
+                                    <i class="fa-solid fa-rotate-right"></i>
+                                    <span>Reconectar</span>
+                                </button>
+                                <button onclick="cycleDemoTrack()" class="text-neon-blue hover:underline font-semibold flex items-center gap-1 cursor-pointer">
+                                    <i class="fa-solid fa-forward-step"></i>
+                                    <span>Cambiar tema</span>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. PARRILLA DE PROGRAMACIÓN INTERACTIVA ==================== -->
+    <section id="programacion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-neon-orange">Grilla Oficial</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1">Parrilla de Programación</h2>
+                <p class="text-sm text-slate-400 mt-1">Consulta la programación de cada día de la semana; fuera de horario programado suena música continua.</p>
+            </div>
+
+            <!-- Pestañas por día de la semana -->
+            <div class="flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-studio-900 border border-white/10 self-start">
+                <button onclick="switchSchedule('lunes')" data-day="lunes" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Lunes</button>
+                <button onclick="switchSchedule('martes')" data-day="martes" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Martes</button>
+                <button onclick="switchSchedule('miercoles')" data-day="miercoles" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Miércoles</button>
+                <button onclick="switchSchedule('jueves')" data-day="jueves" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Jueves</button>
+                <button onclick="switchSchedule('viernes')" data-day="viernes" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Viernes</button>
+                <button onclick="switchSchedule('sabado')" data-day="sabado" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Sábado</button>
+                <button onclick="switchSchedule('domingo')" data-day="domingo" class="sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">Domingo</button>
+            </div>
+        </div>
+
+        <!-- Contenedor de Tarjetas de Programación -->
+        <div id="schedule-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Generado dinámicamente por JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. TOP 10 MUSICAL / RANKING 94.5 FM ==================== -->
+    <section id="top10" class="bg-studio-900/60 border-y border-white/10 py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-blue/15 text-neon-blue text-xs font-extrabold uppercase tracking-wider">
+                    <i class="fa-solid fa-fire"></i> Ranking en Vivo · Votos Globales
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-2">Top 10 Musical 94.5 FM</h2>
+                <p class="text-sm text-slate-400 mt-2">
+                    Escucha cada tema, vota por tu favorito y observa cómo suben al #1 con los votos de toda la audiencia.
+                </p>
+                <p id="top10-sync-status" class="text-[11px] text-emerald-400/90 mt-2 font-semibold">
+                    <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Conectando votos en tiempo real...
+                </p>
+            </div>
+
+            <!-- Lista Interactiva Reordenable del #1 al #10 -->
+            <div id="top10-list" class="space-y-3">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. LOCUTORES & CABINA INTERACTIVA ==================== -->
+    <section id="locutores" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            <!-- Columna Izquierda: Staff de Locutores -->
+            <div class="lg:col-span-5 space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-neon-blue">Nuestras Voces</span>
+                    <h2 class="font-display text-3xl font-black text-white mt-1">Talento en Cabina</h2>
+                    <p class="text-sm text-slate-400 mt-1">Conoce a los comunicadores que te acompañan cada día en la 94.5 FM.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Locutor 1 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-red/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-red to-neon-orange flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            IP
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Isabel Pinto</h3>
+                            <p class="text-xs text-neon-orange font-semibold">Conversando con Isa Pinto · Lun, Mié y Vie</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Noticias locales, participación ciudadana y energía al aire.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 2 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-blue/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue to-indigo-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            IR
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Ingrid Reyes</h3>
+                            <p class="text-xs text-neon-blue font-semibold">El Toque de Sofia · Lun y Vie (10:00 AM – 12:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Variedades, música, notas de interés y cercanía con la audiencia.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 3 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-blue/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue to-indigo-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            CH
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Carlos Hernandez</h3>
+                            <p class="text-xs text-neon-blue font-semibold">Un Mundo Alternativo · Jueves (10:00 AM – 12:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Cultura, entrevistas, propuestas musicales y conexión con los oyentes.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 4 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-blue/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue to-indigo-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            AP
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Armando Pinto</h3>
+                            <p class="text-xs text-neon-blue font-semibold">Reencuentros · Sábado (09:00 AM – 11:00 AM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Actualidad politica, recuerdos, entrevistas y música de siempre.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 5 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-blue/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue to-indigo-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            TC
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Julio Atias</h3>
+                            <p class="text-xs text-neon-blue font-semibold"> Tertulia Ciudadana · Martes y Jueves (08:00 AM – 10:00 AM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Análisis, participación comunitaria y actualidad local.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 6 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-red/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-red to-neon-orange flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            JP
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Jose Luis Perez</h3>
+                            <p class="text-xs text-neon-orange font-semibold"> Desigual · Sábado (03:00 PM – 05:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Información, entretenimiento y ritmo de fin de semana.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 7 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-blue/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-blue to-indigo-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            OH
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Osacar Herrera</h3>
+                            <p class="text-xs text-neon-blue font-semibold"> Delivery Musical · Miércoles y Jueves (05:00 PM – 07:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Música actual, mezclas en vivo y complacencias para la tarde.</p>
+                        </div>
+                    </div>
+
+                    <!-- Locutor 8 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-amber-500/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-rose-600 flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            J
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Jorge</h3>
+                            <p class="text-xs text-amber-400 font-semibold"> Subele a la Radio · Martes y Jueves (03:00 PM – 05:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Éxitos, dinamismo y participación directa con los oyentes.</p>
+                        </div>
+                    </div>
+
+                     <!-- Locutor 9 -->
+                    <div class="p-4 rounded-2xl bg-studio-900 border border-white/10 flex items-center gap-4 hover:border-neon-red/50 transition">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-red to-neon-orange flex items-center justify-center text-white font-display font-black text-lg shrink-0">
+                            AB
+                        </div>
+                        <div>
+                            <h3 class="font-display font-bold text-white text-base">Arquimedes Balabu</h3>
+                            <p class="text-xs text-neon-orange font-semibold"> El Deporte es la via · Miercoles (10:00 AM – 12:00 PM)</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Información deportiva, actualidad ciudadana, entrevistas y mas.</p>
+                       
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Cabina Interactiva + Muro de Oyentes en Vivo -->
+            <div class="lg:col-span-7">
+                <div class="bg-studio-900 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between gap-2 mb-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-neon-red">Conexión Directa</span>
+                            <h2 class="font-display text-2xl font-black text-white">Cabina Interactiva & Muro en Vivo</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp"></i> Cabina Activa
+                        </span>
+                    </div>
+
+                    <!-- Formulario integrado -->
+                    <form onsubmit="submitCabinaMessage(event, 'inline')" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Tu Nombre *</label>
+                            <input type="text" id="inline-name" required placeholder="Ej. Jacqueline Cordero" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-blue">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Sector / Ciudad *</label>
+                            <input type="text" id="inline-sector" required placeholder="Ej. Av. Comercio, Montalbán" class="w-full px-3.5 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-blue">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Canción deseada o Saludo al aire *</label>
+                            <textarea id="inline-msg" rows="2" required placeholder="Ej. Un saludo para toda mi familia en Las Máticos y pongan Feriado de Rawayana..." class="w-full px-3.5 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-blue"></textarea>
+                        </div>
+                        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-[11px] text-slate-400">Se publicará en el muro en vivo y se preparará el envío a WhatsApp de cabina.</p>
+                            <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition cursor-pointer">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Enviar a Cabina y Publicar</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Muro de Oyentes en Vivo -->
+                    <div class="border-t border-white/10 pt-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-bold text-sm text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-neon-blue"></i>
+                                <span>Muro de Oyentes en Vivo</span>
+                            </h3>
+                            <span id="wall-counter" class="text-xs text-slate-400">3 mensajes en vivo</span>
+                        </div>
+                        <div id="listeners-wall" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                            <!-- Mensajes renderizados dinámicamente por JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. PUBLICIDAD / PAUTA COMERCIAL ==================== -->
+    <section id="publicidad" class="bg-gradient-to-b from-studio-900 to-studio-950 border-t border-white/10 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-neon-orange">Haz crecer tu marca</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-black text-white mt-1">Anuncia con Nosotros</h2>
+                <p class="text-sm text-slate-400 mt-2">
+                    Llega a miles de hogares, comercios y vehículos en Montalbán, Bejuma, Miranda y toda la audiencia digital en Venezuela y el exterior.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                
+                <!-- Plan Básico -->
+                <div class="bg-studio-900 border border-white/10 rounded-3xl p-7 flex flex-col justify-between hover:border-white/25 transition">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-bold">Ideal para iniciar</span>
+                        <h3 class="font-display text-2xl font-black text-white">Plan Básico</h3>
+                        <p class="text-xs text-slate-400">Presencia constante en nuestra programación diaria para comercios locales.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 pt-3 border-t border-white/10">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> 4 cuñas rotativas diarias (30 seg)</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> 2 menciones en vivo por locutor</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> Producción de cuña incluida</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> Transmisión simultánea Web</li>
+                        </ul>
+                    </div>
+                    <button onclick="quoteAdPlan('Plan Básico')" class="mt-7 w-full py-3.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-white font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                        <span>Cotizar Plan Básico</span>
+                    </button>
+                </div>
+
+                <!-- Plan Emprendedor (Destacado) -->
+                <div class="bg-studio-900 border-2 border-neon-red rounded-3xl p-7 flex flex-col justify-between relative shadow-2xl glow-red">
+                    <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-neon-red to-neon-orange text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                        Más Solicitado
+                    </span>
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-neon-red/15 text-neon-red text-xs font-bold">Alto impacto comercial</span>
+                        <h3 class="font-display text-2xl font-black text-white">Plan Emprendedor</h3>
+                        <p class="text-xs text-slate-400">Impulsa tus ventas con rotación en horarios estelares y redes sociales.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-200 pt-3 border-t border-white/10">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-orange"></i> 8 cuñas rotativas diarias (30 seg)</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-orange"></i> 4 menciones en vivo en programas líderes</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-orange"></i> 1 entrevista mensual en cabina</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-orange"></i> Banner digital en sitio web 94.5 FM</li>
+                        </ul>
+                    </div>
+                    <button onclick="quoteAdPlan('Plan Emprendedor')" class="mt-7 w-full py-3.5 rounded-xl bg-gradient-to-r from-neon-red to-neon-orange hover:brightness-110 text-white font-bold text-sm shadow-lg transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Cotizar Plan Emprendedor</span>
+                    </button>
+                </div>
+
+                <!-- Plan Full Cobertura -->
+                <div class="bg-studio-900 border border-white/10 rounded-3xl p-7 flex flex-col justify-between hover:border-neon-blue/40 transition">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-neon-blue/15 text-neon-blue text-xs font-bold">Patrocinio VIP</span>
+                        <h3 class="font-display text-2xl font-black text-white">Plan Full Cobertura</h3>
+                        <p class="text-xs text-slate-400">Dominio total de audiencia, patrocinio de espacios y transmisiones remotas.</p>
+                        <ul class="space-y-2.5 text-sm text-slate-300 pt-3 border-t border-white/10">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> 14 cuñas diarias + identificación de hora</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> Patrocinio oficial de programa estelar</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> Publicaciones semanales en Instagram/TikTok</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-neon-blue"></i> Descuento en transmisión remota desde tu local</li>
+                        </ul>
+                    </div>
+                    <button onclick="quoteAdPlan('Plan Full Cobertura')" class="mt-7 w-full py-3.5 rounded-xl bg-studio-800 hover:bg-neon-blue hover:text-studio-950 border border-neon-blue/40 text-neon-blue font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Cotizar Full Cobertura</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. PIE DE PÁGINA (FOOTER) ==================== -->
+    <footer id="contacto" class="bg-studio-950 border-t border-white/10 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Identidad -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-neon-red to-neon-orange text-white flex items-center justify-center">
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                        </div>
+                        <span class="font-display font-black text-lg text-white">Radio Montalbanera <span class="text-neon-blue">94.5 FM</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        “¡La señal que te conecta!” — Música, información, cultura y entretenimiento desde el corazón de los Valles Altos de Carabobo.
+                    </p>
+                    <div class="flex items-center gap-3 pt-1">
+                        <a href="#contacto" onclick="showToast('Síguenos en Instagram: @radiomontalbanera94.5fm')" class="w-9 h-9 rounded-xl bg-studio-800 hover:bg-neon-red text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#contacto" onclick="showToast('Síguenos en Facebook: Radio Montalbanera 94.5 FM')" class="w-9 h-9 rounded-xl bg-studio-800 hover:bg-neon-blue text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#contacto" onclick="showToast('Síguenos en TikTok: @radiomontalbanera')" class="w-9 h-9 rounded-xl bg-studio-800 hover:bg-neon-orange text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
+                </div>
+
+                <!-- Horarios de Cabina -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Horarios de Cabina y Oficina</h4>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-radio text-neon-red"></i> Señal FM & Streaming: 24 Horas / 365 días</li>
+                        <li class="flex items-center gap-2"><i class="fa-regular fa-clock text-neon-blue"></i> Programación en Vivo: Lun – Dom (Según grilla)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-briefcase text-neon-orange"></i> Atención Comercial: Lun – Vie (8:00 AM – 5:00 PM)</li>
+                    </ul>
+                </div>
+
+                <!-- Ubicación y Contacto -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Ubicación y Contacto</h4>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-neon-red mt-1"></i>
+                            <span>Montalbán, Estado Carabobo, Venezuela.</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                            <span>Cabina en Vivo: +58 412-6764181</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-regular fa-envelope text-neon-blue"></i>
+                            <span>Sientemontalbanera@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+                <p>© 2026 Radio Montalbanera 94.5 FM. Todos los derechos reservados.</p>
+                <p>¡La señal que te conecta!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== REPRODUCTOR PERSISTENTE INFERIOR ==================== -->
+    <audio id="radio-stream-audio" preload="none"></audio>
+    <audio id="top10-preview-audio" preload="none"></audio>
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-studio-900/95 backdrop-blur-xl border-t border-white/15 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Info Dial + Sonando Ahora -->
+            <div class="flex items-center gap-3.5 min-w-0">
+                <button onclick="togglePlay()" aria-label="Play/Pause" class="w-12 h-12 rounded-full bg-gradient-to-r from-neon-red to-neon-orange hover:scale-105 text-white flex items-center justify-center shrink-0 shadow-lg glow-red transition cursor-pointer">
+                    <i class="fa-solid fa-play text-base" id="sticky-play-icon"></i>
+                </button>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-neon-red text-white font-display font-black text-[10px] tracking-wider uppercase">
+                            94.5 FM
+                        </span>
+                        <span id="sticky-program-name" class="text-xs font-bold text-neon-blue truncate">Disfruta la música</span>
+                    </div>
+                    <p id="sticky-track-name" class="font-display font-bold text-xs sm:text-sm text-white truncate mt-0.5">
+                        Radio Montalbanera 94.5 FM · Señal en Vivo
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ecualizador Central -->
+            <div id="sticky-equalizer" class="hidden md:flex items-end gap-1 h-7 px-4">
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+                <div class="eq-bar"></div>
+            </div>
+
+            <!-- Controles Derechos: Volumen + Pedir Canción -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <div class="hidden sm:flex items-center gap-2">
+                    <button onclick="toggleMute()" class="text-slate-300 hover:text-neon-blue transition cursor-pointer">
+                        <i class="fa-solid fa-volume-high text-sm" id="sticky-vol-icon"></i>
+                    </button>
+                    <input type="range" id="sticky-volume-slider" min="0" max="100" value="75" oninput="setVolume(this.value)" class="w-24">
+                </div>
+
+                <button onclick="openCabinaModal()" class="px-3.5 py-2 rounded-xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-xs font-bold text-white flex items-center gap-2 transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                    <span class="hidden sm:inline">Saludo al Aire</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== MODAL RÁPIDO DE CABINA ==================== -->
+    <div id="cabina-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-studio-950/80 backdrop-blur-sm">
+        <div class="bg-studio-900 border border-white/15 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeCabinaModal()" aria-label="Cerrar modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-studio-800 hover:bg-studio-700 text-slate-300 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-2xl bg-neon-red/20 text-neon-red flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-black text-xl text-white">Pedir Canción / Saludo</h3>
+                    <p class="text-xs text-slate-400">Directo a la cabina de Radio Montalbanera 94.5 FM</p>
+                </div>
+            </div>
+
+            <form onsubmit="submitCabinaMessage(event, 'modal')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tu Nombre *</label>
+                    <input type="text" id="modal-name" required placeholder="Ej. Pedro Pérez" class="w-full px-4 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-red">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Sector / Ciudad *</label>
+                    <input type="text" id="modal-sector" required placeholder="Ej. Centro de Montalbán / Bejuma" class="w-full px-4 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-red">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Canción o Mensaje al Aire *</label>
+                    <textarea id="modal-msg" rows="3" required placeholder="Escribe aquí tu saludo o el tema musical que deseas escuchar..." class="w-full px-4 py-2.5 rounded-xl bg-studio-950 border border-white/10 text-sm text-white focus:outline-none focus:border-neon-red"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-neon-red to-neon-orange hover:brightness-110 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Enviar a WhatsApp y Muro en Vivo</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor de Notificaciones Toast -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        // Número de WhatsApp de cabina (Configurable)
+        const CABINA_WHATSAPP = "584126764181";
+        // Enlaces HTTPS de transmisión en vivo MP3 (Principal y Respaldo)
+        const RADIO_STREAM_URLS = [
+            "https://uk3freenew.listen2myradio.com/live.mp3?typeportmount=s1_37400_stream_812962005",
+            "https://uk3freenew.listen2myradio.com/live.mp3?typeportmount=s1_37400_stream_19185047"
+        ];
+        // Base de datos compartida en Firebase Realtime Database
+        const FIREBASE_DB_URL = "https://radio-montalbanera-945-default-rtdb.firebaseio.com";
+        const FIREBASE_VOTES_ENDPOINT = `${FIREBASE_DB_URL}/top10Votes.json`;
+
+        const STORAGE_KEY_WALL = "montalbanera_945_wall_v1";
+        const STORAGE_KEY_TOP10_VOTES = "montalbanera_945_top10_votes_v2";
+        const STORAGE_KEY_USER_VOTED_IDS = "montalbanera_945_user_voted_v2";
+
+        const DAY_ORDER = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"];
+        const DAY_LABELS = {
+            lunes: "Lunes",
+            martes: "Martes",
+            miercoles: "Miércoles",
+            jueves: "Jueves",
+            viernes: "Viernes",
+            sabado: "Sábado",
+            domingo: "Domingo"
+        };
+
+        // 1. Parrilla de Programación exacta por día de la semana
+        const scheduleData = {
+            lunes: [
+                { time: "08:00 AM – 10:00 AM", title: "Conversando con Isa Pinto", host: "Isabel Pinto", desc: "Actualidad, entrevistas, participación ciudadana y acompañamiento en la 94.5 FM." },
+                { time: "10:00 AM – 12:00 PM", title: "El Toque de Sofia", host: "Ingrid Reyes", desc: "Variedades, música, notas de interés y cercanía con la audiencia." },
+            ],
+            martes: [
+                { time: "08:00 AM – 10:00 AM", title: "La Tertulia Ciudadana", host: "Julio Atias", desc: "Análisis, conversación local y participación de la comunidad." },
+                { time: "10:00 AM – 12:00 PM", title: "El Toque de Sofia", host: "Ingrid Reyes", desc: "Variedades, música, notas de interés y cercanía con la audiencia." },
+                { time: "03:00 PM – 05:00 PM", title: "Súbele a la Radio", host: "Jorge", desc: "Éxitos, ritmo y complacencias para la tarde." }
+            ],
+            miercoles: [
+                { time: "08:00 AM – 10:00 AM", title: "Conversando con Isa Pinto", host: "Isabel Pinto", desc: "Actualidad, entrevistas, participación ciudadana y acompañamiento en la 94.5 FM." },
+                { time: "10:00 AM – 12:00 PM", title: "El Deporte es la Vía", host: "Arquimedes Balabu", desc: "Actualidad deportiva, disciplinas, atletas y movimiento local." },
+                { time: "05:00 PM – 07:00 PM", title: "Delivery Musical", host: "Oscar Herrera", desc: "Música actual, mezclas y buen ritmo para cerrar la tarde." }
+            ],
+            jueves: [
+                { time: "08:00 AM – 10:00 AM", title: "La Tertulia Ciudadana", host: "Julio Atias", desc: "Análisis, conversación local y participación de la comunidad." },
+                { time: "10:00 AM – 12:00 PM", title: "Un Mundo Alternativo", host: "Carlos Hernandez", desc: "Cultura, propuestas musicales, entrevistas y espacios alternativos." },
+                { time: "03:00 PM – 05:00 PM", title: "Súbele a la Radio", host: "Jorge", desc: "Éxitos, ritmo y complacencias para la tarde." },
+                { time: "05:00 PM – 07:00 PM", title: "Delivery Musical", host: "Oscar Herrera", desc: "Música actual, mezclas y buen ritmo para cerrar la tarde." }
+            ],
+            viernes: [
+                { time: "08:00 AM – 10:00 AM", title: "Conversando con Isa Pinto", host: "Isabel Pinto", desc: "Actualidad, entrevistas, participación ciudadana y acompañamiento en la 94.5 FM." },
+                { time: "10:00 AM – 12:00 PM", title: "El Toque de Sofia", host: "Ingrid Reyes", desc: "Variedades, música, notas de interés y cercanía con la audiencia." }
+            ],
+            sabado: [
+                { time: "07:00 AM – 09:00 AM", title: "Montalbán 360", host: "Eduardo Pinto", desc: "Análisis, actualidad y visión integral de Montalbán y la región." },
+                { time: "09:00 AM – 11:00 AM", title: "Reencuentros", host: "Armando Pinto", desc: "Grandes temas, recuerdos, historias y buena compañía sabatina." },
+                { time: "03:00 PM – 05:00 PM", title: "Desigual", host: "Jose Luis Perez", desc: "Variedades, música y entretenimiento para la tarde del sábado." }
+            ],
+            domingo: [
+                { time: "08:00 AM – 10:00 AM", title: "Santa Misa", host: " Padre Roberto Sipol", desc: "Espacio de fe, reflexión y acompañamiento dominical en Radio Montalbanera." }
+            ]
+        };
+
+        const MUSIC_FALLBACK_PROGRAM = {
+            id: "disfruta-musica",
+            dayKey: null,
+            dayLabel: "24/7",
+            time: "Fuera de horario de programa",
+            title: "Disfruta la música",
+            host: "Selección Musical 94.5 FM",
+            desc: "Disfruta la música en Radio Montalbanera 94.5 FM · ¡La señal que te conecta!",
+            isMusicOnly: true
+        };
+
+        // 2. Canciones del Top 10 (puedes colocar un enlace HTTPS de audio en `audioUrl` para cada tema)
+        const top10Tracks = [
+            { id: "song-1", title: "Rico", artist: "Rawayana", genre: "Alternativo / Tropical", votes: 0, freq: 523.25, audioUrl: "https://miguelc40.github.io/Top-10-music/Rawayana%20-%20Qu%C3%A9%20rico%20PR!%20(Official%20Video)%20-%20128.mp3" },
+            { id: "song-2", title: "Bby-woy", artist: "Krol-G", genre: "Regueton", votes: 0, freq: 587.33, audioUrl: "https://miguelc40.github.io/Top-10-music/BbY WOW .mp3" },
+            { id: "song-3", title: "Dame Hombro", artist: "Bulling 47", genre: "Dembou", votes: 0, freq: 659.25, audioUrl: "https://miguelc40.github.io/Top-10-music/Dame Hombro.mp3" },
+            { id: "song-4", title: "Gordita", artist: "Shakira/Rene", genre: "Regueton", votes: 0, freq: 698.46, audioUrl: "https://miguelc40.github.io/Top-10-music/Gordita.mp3" },
+            { id: "song-5", title: "Pa-bailar", artist: "Elvis Crespo", genre: "Merengue", votes: 0, freq: 783.99, audioUrl: "https://miguelc40.github.io/Top-10-music/Pa%E2%80%99%20Bailar.mp3" },
+            { id: "song-6", title: "Carita Linda", artist: "Alleh", genre: "Merengueton", votes: 0, freq: 880.00, audioUrl: "https://miguelc40.github.io/Top-10-music/Alleh-%20carita%20linda%20;).mp3" },
+            { id: "song-7", title: "Como fuera", artist: "Manuel Turizo", genre: "Regueton", votes: 0, freq: 493.88, audioUrl: "https://miguelc40.github.io/Top-10-music/COMO%20FUERA%20-%20MT%20Manuel%20Turizo%20x%20J%20Balvin%20Video%20Oficial.mp3" },
+            { id: "song-8", title: "Suave", artist: "Kany Garcia Raw Alejandro", genre: "Regueton / Pop", votes: 0, freq: 440.00, audioUrl: "https://miguelc40.github.io/Top-10-music/Kany%20Garc%C3%ADa,%20Rauw%20Alejandro%20-%20Suave.mp3" },
+            { id: "song-9", title: "Bingo", artist: "Carin Leon", genre: "Urbano Latino", votes: 0, freq: 523.25, audioUrl: "https://miguelc40.github.io/Top-10-music/Car%C3%ADn%20Le%C3%B3n,%20Rawayana%20-%20Bingo.mp3" },
+            { id: "song-10", title: "Lokita por ti", artist: "Prince Royce / Romero santos", genre: "Bachata", votes: 0, freq: 587.33, audioUrl: "https://miguelc40.github.io/Top-10-music/Romeo%20Santos%20&%20Prince%20Royce%20-%20Lokita%20Por%20M%C3%AD.mp3" }
+        ];
+
+        // 3. Mensajes iniciales del Muro de Oyentes
+        const initialListenerMessages = [
+            { name: "Jacqueline Cordero", sector: "Montalbán, Carabobo", msg: "¡Excelente programación en la 94.5 FM! Escuchándolos desde temprano.", time: "Hace 5 min" },
+            { name: "Francisco Pérez", sector: "Bejuma", msg: "Saludos a toda la gente de los Valles Altos, suena muy nítida la señal.", time: "Hace 14 min" },
+            { name: "Luis Palencia", sector: "Centro Montalbán", msg: "Un saludo especial para el equipo de cabina, ¡la señal que te conecta!", time: "Hace 28 min" }
+        ];
+
+        let memoryListenerMessages = null;
+        let memoryTop10Votes = null;
+
+        function loadListenerMessages() {
+            try {
+                const saved = window.localStorage.getItem(STORAGE_KEY_WALL);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        memoryListenerMessages = parsed;
+                        return memoryListenerMessages;
+                    }
+                }
+            } catch (_) {}
+            if (!memoryListenerMessages) {
+                memoryListenerMessages = [...initialListenerMessages];
+            }
+            return memoryListenerMessages;
+        }
+
+        function saveListenerMessages() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY_WALL, JSON.stringify(listenerMessages));
+            } catch (_) {}
+        }
+
+        function loadTop10Votes() {
+            try {
+                const saved = window.localStorage.getItem(STORAGE_KEY_TOP10_VOTES);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (parsed && typeof parsed === "object") {
+                        memoryTop10Votes = parsed;
+                        return memoryTop10Votes;
+                    }
+                }
+            } catch (_) {}
+            if (!memoryTop10Votes) {
+                memoryTop10Votes = {};
+                top10Tracks.forEach(t => {
+                    memoryTop10Votes[t.id] = t.votes;
+                });
+            }
+            return memoryTop10Votes;
+        }
+
+        function saveTop10Votes() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY_TOP10_VOTES, JSON.stringify(memoryTop10Votes));
+            } catch (_) {}
+        }
+
+        function loadUserVotedIds() {
+            try {
+                const saved = window.localStorage.getItem(STORAGE_KEY_USER_VOTED_IDS);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return new Set(parsed);
+                }
+            } catch (_) {}
+            return new Set();
+        }
+
+        function saveUserVotedIds() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY_USER_VOTED_IDS, JSON.stringify([...votedTracks]));
+            } catch (_) {}
+        }
+
+        const listenerMessages = loadListenerMessages();
+        const top10VotesMap = loadTop10Votes();
+
+        top10Tracks.forEach(track => {
+            if (typeof top10VotesMap[track.id] === "number") {
+                track.votes = top10VotesMap[track.id];
+            } else {
+                top10VotesMap[track.id] = track.votes;
+            }
+        });
+
+        // Estado de Programación en Vivo
+        let isAutoProgramMode = true;
+        let currentDayTab = "lunes";
+        let activeLiveProgramId = null;
+
+        // Estado de Audio y Votos
+        let isPlaying = false;
+        let isUsingFallbackAudio = false;
+        let isMuted = false;
+        let currentVolume = 0.75;
+        let audioEl = null;
+        let previewAudioEl = null;
+        let activePreviewSongId = null;
+        let reconnectTimer = null;
+        let reconnectAttempts = 0;
+        let activeStreamIndex = 0;
+        let audioCtx = null;
+        let masterGain = null;
+        let padInterval = null;
+        let currentTrackIndex = 0;
+        let votedTracks = loadUserVotedIds();
+        let votingInProgress = new Set();
+
+        // ==================== SINCRONIZACIÓN DE VOTOS CON FIREBASE ====================
+        function setTop10SyncStatus(text, isError = false) {
+            const el = document.getElementById("top10-sync-status");
+            if (!el) return;
+            el.innerHTML = isError
+                ? `<i class="fa-solid fa-triangle-exclamation mr-1"></i> ${escapeHTML(text)}`
+                : `<i class="fa-solid fa-cloud-check mr-1"></i> ${escapeHTML(text)}`;
+            el.className = isError
+                ? "text-[11px] text-amber-400 mt-2 font-semibold"
+                : "text-[11px] text-emerald-400/90 mt-2 font-semibold";
+        }
+
+        async function syncVotesFromFirebase() {
+            try {
+                const response = await fetch(FIREBASE_VOTES_ENDPOINT, { cache: "no-store" });
+                if (!response.ok) {
+                    setTop10SyncStatus("Votos locales activos (revisa permisos de lectura en Firebase)", true);
+                    return;
+                }
+
+                const remoteVotes = await response.json();
+                let updatedAny = false;
+
+                if (remoteVotes && typeof remoteVotes === "object") {
+                    top10Tracks.forEach(track => {
+                        if (typeof remoteVotes[track.id] === "number") {
+                            track.votes = remoteVotes[track.id];
+                            top10VotesMap[track.id] = track.votes;
+                            updatedAny = true;
+                        }
+                    });
+                }
+
+                if (updatedAny) {
+                    saveTop10Votes();
+                    renderTop10();
+                }
+
+                const nowLabel = new Date().toLocaleTimeString("es-VE", { hour: "2-digit", minute: "2-digit" });
+                setTop10SyncStatus(`Ranking sincronizado en vivo para todos (${nowLabel})`, false);
+            } catch (_) {
+                setTop10SyncStatus("Sin conexión con la nube; mostrando votos guardados", true);
+            }
+        }
+
+        async function incrementVoteInFirebase(song) {
+            const songEndpoint = `${FIREBASE_DB_URL}/top10Votes/${encodeURIComponent(song.id)}.json`;
+            let currentServerVotes = song.votes;
+
+            try {
+                const getRes = await fetch(songEndpoint, { cache: "no-store" });
+                if (getRes.ok) {
+                    const serverVal = await getRes.json();
+                    if (typeof serverVal === "number") {
+                        currentServerVotes = serverVal;
+                    }
+                }
+            } catch (_) {}
+
+            const nextVotes = currentServerVotes + 1;
+
+            const putRes = await fetch(songEndpoint, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(nextVotes)
+            });
+
+            if (!putRes.ok) {
+                throw new Error("No se pudo guardar el voto en Firebase");
+            }
+
+            return nextVotes;
+        }
+
+        // ==================== MOTOR DE PROGRAMACIÓN POR DÍA Y HORA ====================
+        function parseTimeToMinutes(rawStr) {
+            if (!rawStr) return null;
+            const match = String(rawStr).trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/i);
+            if (!match) return null;
+            let hours = parseInt(match[1], 10);
+            const minutes = parseInt(match[2] || "0", 10);
+            const period = (match[3] || "").toUpperCase();
+
+            if (period === "AM") {
+                if (hours === 12) hours = 0;
+            } else if (period === "PM") {
+                if (hours !== 12) hours += 12;
+            } else if (hours < 7) {
+                hours += 12;
+            }
+            return hours * 60 + minutes;
+        }
+
+        function parseScheduleRange(rangeStr) {
+            const parts = String(rangeStr || "").split(/[–-]/);
+            if (parts.length < 2) return { start: null, end: null, duration: Infinity };
+            const start = parseTimeToMinutes(parts[0]);
+            const end = parseTimeToMinutes(parts[1]);
+            if (start === null || end === null) return { start, end, duration: Infinity };
+            const duration = end >= start ? (end - start) : ((1440 - start) + end);
+            return { start, end, duration };
+        }
+
+        function getDayKeyFromDate(dateObj) {
+            const day = dateObj.getDay();
+            const map = {
+                0: "domingo",
+                1: "lunes",
+                2: "martes",
+                3: "miercoles",
+                4: "jueves",
+                5: "viernes",
+                6: "sabado"
+            };
+            return map[day] || "lunes";
+        }
+
+        function getAllProgramsFlat() {
+            const list = [];
+            DAY_ORDER.forEach(dayKey => {
+                (scheduleData[dayKey] || []).forEach((prog, idx) => {
+                    const parsed = parseScheduleRange(prog.time);
+                    list.push({
+                        ...prog,
+                        id: `${dayKey}-${idx}`,
+                        dayKey,
+                        dayLabel: DAY_LABELS[dayKey],
+                        startMin: parsed.start,
+                        endMin: parsed.end,
+                        durationMin: parsed.duration,
+                        isMusicOnly: false
+                    });
+                });
+            });
+            return list;
+        }
+
+        function findAutoLiveProgram(now = new Date()) {
+            const dayKey = getDayKeyFromDate(now);
+            const currentMinutes = now.getHours() * 60 + now.getMinutes();
+            const dayPrograms = getAllProgramsFlat().filter(p => p.dayKey === dayKey);
+
+            const activeMatches = dayPrograms.filter(p => {
+                if (p.startMin === null || p.endMin === null) return false;
+                if (p.endMin >= p.startMin) {
+                    return currentMinutes >= p.startMin && currentMinutes < p.endMin;
+                }
+                return currentMinutes >= p.startMin || currentMinutes < p.endMin;
+            });
+
+            if (activeMatches.length > 0) {
+                activeMatches.sort((a, b) => a.durationMin - b.durationMin);
+                return activeMatches[0];
+            }
+
+            return { ...MUSIC_FALLBACK_PROGRAM };
+        }
+
+        function getProgramById(programId) {
+            if (!programId || programId === MUSIC_FALLBACK_PROGRAM.id) {
+                return { ...MUSIC_FALLBACK_PROGRAM };
+            }
+            return getAllProgramsFlat().find(p => p.id === programId) || { ...MUSIC_FALLBACK_PROGRAM };
+        }
+
+        function populateProgramSelector() {
+            const select = document.getElementById("live-program-select");
+            if (!select) return;
+            const allProgs = getAllProgramsFlat();
+
+            const musicOption = `<option value="${MUSIC_FALLBACK_PROGRAM.id}">Disfruta la música (Sin programa al aire)</option>`;
+            const progOptions = allProgs.map(prog => `
+                <option value="${prog.id}">${escapeHTML(prog.dayLabel)} · ${escapeHTML(prog.time)} — ${escapeHTML(prog.title)}</option>
+            `).join("");
+
+            select.innerHTML = musicOption + progOptions;
+        }
+
+        function applyLiveProgramUI(prog, isAuto) {
+            if (!prog) return;
+            activeLiveProgramId = prog.id;
+
+            const statusPill = document.getElementById("live-status-pill");
+            const titleEl = document.getElementById("live-program-title");
+            const hostRowEl = document.getElementById("live-program-host-row");
+            const hostEl = document.getElementById("live-program-host");
+            const descEl = document.getElementById("live-program-desc");
+            const timeEl = document.getElementById("live-program-time");
+            const labelEl = document.getElementById("live-program-label");
+            const modeBadge = document.getElementById("live-mode-badge");
+            const stickyProgEl = document.getElementById("sticky-program-name");
+            const selectEl = document.getElementById("live-program-select");
+
+            const isMusic = Boolean(prog.isMusicOnly);
+
+            if (statusPill) {
+                if (isMusic) {
+                    statusPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-blue/15 border border-neon-blue/40 text-neon-blue text-xs font-extrabold uppercase tracking-wider";
+                    statusPill.innerHTML = `<i class="fa-solid fa-music text-[11px]"></i> Música 94.5 FM`;
+                } else {
+                    statusPill.className = "inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon-red/15 border border-neon-red/40 text-neon-red text-xs font-extrabold uppercase tracking-wider";
+                    statusPill.innerHTML = `<span class="w-2 h-2 rounded-full bg-neon-red animate-pulse-fast"></span> Al Aire Ahora`;
+                }
+            }
+
+            if (titleEl) titleEl.textContent = prog.title;
+            if (hostEl) hostEl.textContent = prog.host;
+            if (hostRowEl) {
+                hostRowEl.innerHTML = isMusic
+                    ? `Señal: <span class="text-white font-bold">${escapeHTML(prog.host)}</span>`
+                    : `Conducción: <span id="live-program-host" class="text-white font-bold">${escapeHTML(prog.host)}</span>`;
+            }
+            if (descEl) descEl.textContent = prog.desc;
+            if (timeEl) {
+                timeEl.innerHTML = `<i class="fa-regular fa-clock text-neon-orange mr-1"></i> ${escapeHTML(prog.dayLabel)} · ${escapeHTML(prog.time)}`;
+            }
+            if (labelEl) {
+                labelEl.textContent = isMusic
+                    ? "Programación Musical"
+                    : (isAuto ? "Programa en Vivo · Horario Actual" : "Programa Seleccionado en Cabina");
+            }
+            if (modeBadge) {
+                if (isAuto) {
+                    modeBadge.textContent = "Auto por día/hora";
+                    modeBadge.className = "px-2.5 py-1 rounded-full bg-neon-blue/15 border border-neon-blue/30 text-neon-blue text-[11px] font-bold";
+                } else {
+                    modeBadge.textContent = "Ajuste manual";
+                    modeBadge.className = "px-2.5 py-1 rounded-full bg-neon-orange/15 border border-neon-orange/40 text-neon-orange text-[11px] font-bold";
+                }
+            }
+            if (stickyProgEl) stickyProgEl.textContent = prog.title;
+            if (selectEl && selectEl.value !== prog.id) selectEl.value = prog.id;
+
+            renderSchedule(currentDayTab);
+        }
+
+        function updateLiveProgramByClock(notifyOnChange = false) {
+            const autoProg = findAutoLiveProgram(new Date());
+            if (!autoProg) return;
+
+            if (isAutoProgramMode) {
+                const changed = activeLiveProgramId && activeLiveProgramId !== autoProg.id;
+                applyLiveProgramUI(autoProg, true);
+                if (notifyOnChange && changed) {
+                    showToast(`🕒 Actualización de horario: "${autoProg.title}"`);
+                }
+            } else {
+                renderSchedule(currentDayTab);
+            }
+        }
+
+        function handleManualProgramChange(programId) {
+            const chosen = getProgramById(programId);
+            isAutoProgramMode = false;
+            applyLiveProgramUI(chosen, false);
+            showToast(`🎙️ Mostrando en pantalla: ${chosen.title}`);
+        }
+
+        function resetAutoProgramMode() {
+            isAutoProgramMode = true;
+            updateLiveProgramByClock(false);
+            showToast("🕒 Actualización automática por día y hora activada");
+        }
+
+        // Inicialización
+        document.addEventListener("DOMContentLoaded", () => {
+            const todayKey = getDayKeyFromDate(new Date());
+            currentDayTab = todayKey;
+
+            setupAudioElement();
+            setVolume(75);
+            populateProgramSelector();
+            switchSchedule(todayKey);
+            updateLiveProgramByClock(false);
+            renderTop10();
+            renderListenersWall();
+
+            syncVotesFromFirebase();
+            setInterval(() => updateLiveProgramByClock(true), 60000);
+            setInterval(syncVotesFromFirebase, 15000);
+        });
+
+        // ==================== MOTOR DE AUDIO HTML5 + RESPALDO ====================
+        function getStreamLabel(index) {
+            return index === 0 ? "Señal Principal" : "Señal de Respaldo";
+        }
+
+        function setupAudioElement() {
+            audioEl = document.getElementById("radio-stream-audio");
+            previewAudioEl = document.getElementById("top10-preview-audio");
+
+            if (previewAudioEl) {
+                previewAudioEl.addEventListener("ended", () => {
+                    activePreviewSongId = null;
+                    renderTop10();
+                });
+                previewAudioEl.addEventListener("pause", () => {
+                    if (!previewAudioEl.src) {
+                        activePreviewSongId = null;
+                        renderTop10();
+                    }
+                });
+            }
+
+            if (!audioEl) return;
+
+            audioEl.addEventListener("loadstart", () => {
+                if (isPlaying && !isUsingFallbackAudio) {
+                    setStreamStatus(`Conectando ${getStreamLabel(activeStreamIndex).toLowerCase()}...`, "text-neon-blue");
+                }
+            });
+
+            audioEl.addEventListener("waiting", () => {
+                if (isPlaying && !isUsingFallbackAudio) {
+                    setStreamStatus(`Cargando búfer (${getStreamLabel(activeStreamIndex)})...`, "text-amber-400");
+                }
+            });
+
+            audioEl.addEventListener("playing", () => {
+                clearReconnectTimer();
+                reconnectAttempts = 0;
+                isUsingFallbackAudio = false;
+                stopAmbientRadioSignal();
+                setVisualPlayingState(true);
+                setStreamStatus(`EN VIVO • 94.5 FM (${getStreamLabel(activeStreamIndex)})`, "text-emerald-400 font-bold");
+            });
+
+            audioEl.addEventListener("pause", () => {
+                if (!isPlaying && !isUsingFallbackAudio) {
+                    setVisualPlayingState(false);
+                    setStreamStatus("Señal en pausa · Haz clic en Play para escuchar", "text-slate-400");
+                }
+            });
+
+            audioEl.addEventListener("error", () => {
+                if (!isPlaying || isUsingFallbackAudio) return;
+                handleStreamInterruption("Corte en la transmisión, intentando reconectar...");
+            });
+
+            audioEl.addEventListener("stalled", () => {
+                if (!isPlaying || isUsingFallbackAudio) return;
+                scheduleStreamReconnect();
+            });
+
+            audioEl.addEventListener("ended", () => {
+                if (!isPlaying || isUsingFallbackAudio) return;
+                scheduleStreamReconnect();
+            });
+        }
+
+        function setStreamStatus(text, colorClass = "text-slate-400") {
+            const statusText = document.getElementById("stream-status-text");
+            if (!statusText) return;
+            statusText.textContent = text;
+            statusText.className = `text-xs ${colorClass}`;
+        }
+
+        function setVisualPlayingState(active) {
+            const heroIcon = document.getElementById("hero-cta-icon");
+            const heroText = document.getElementById("hero-cta-text");
+            const cardIcon = document.getElementById("card-play-icon");
+            const stickyIcon = document.getElementById("sticky-play-icon");
+            const vinyl = document.getElementById("vinyl-disc");
+            const mainEq = document.getElementById("main-equalizer");
+            const stickyEq = document.getElementById("sticky-equalizer");
+
+            if (active) {
+                heroIcon.className = "fa-solid fa-pause text-lg";
+                heroText.textContent = "Pausar Señal en Vivo";
+                cardIcon.className = "fa-solid fa-pause text-lg";
+                stickyIcon.className = "fa-solid fa-pause text-base";
+                vinyl.classList.add("animate-spin-slow");
+                mainEq.classList.add("eq-playing");
+                stickyEq.classList.add("eq-playing");
+            } else {
+                heroIcon.className = "fa-solid fa-play text-lg";
+                heroText.textContent = "Escuchar Señal en Vivo";
+                cardIcon.className = "fa-solid fa-play text-lg";
+                stickyIcon.className = "fa-solid fa-play text-base";
+                vinyl.classList.remove("animate-spin-slow");
+                mainEq.classList.remove("eq-playing");
+                stickyEq.classList.remove("eq-playing");
+            }
+        }
+
+        function clearReconnectTimer() {
+            if (reconnectTimer) {
+                clearTimeout(reconnectTimer);
+                reconnectTimer = null;
+            }
+        }
+
+        function scheduleStreamReconnect() {
+            if (!isPlaying || reconnectTimer) return;
+            reconnectAttempts += 1;
+
+            activeStreamIndex = reconnectAttempts % RADIO_STREAM_URLS.length;
+            const nextLabel = getStreamLabel(activeStreamIndex);
+
+            if (reconnectAttempts <= 6) {
+                setStreamStatus(`Reintentando ${nextLabel.toLowerCase()} (intento ${reconnectAttempts}/6)...`, "text-amber-400");
+                reconnectTimer = setTimeout(() => {
+                    reconnectTimer = null;
+                    if (isPlaying) {
+                        startLiveStream(activeStreamIndex);
+                    }
+                }, 2000);
+            } else {
+                activateAmbientFallback("Sin respuesta en ambas señales; modo ambiental activo.");
+            }
+        }
+
+        function handleStreamInterruption(reason) {
+            scheduleStreamReconnect();
+            if (!reconnectTimer && !isUsingFallbackAudio) {
+                showToast(`⚠️ ${reason}`);
+            }
+        }
+
+        function activateAmbientFallback(statusMessage) {
+            isUsingFallbackAudio = true;
+            setVisualPlayingState(true);
+            setStreamStatus(statusMessage, "text-amber-300");
+            startAmbientRadioSignal();
+        }
+
+        async function startLiveStream(streamIdx = 0) {
+            clearReconnectTimer();
+            isUsingFallbackAudio = false;
+            activeStreamIndex = streamIdx % RADIO_STREAM_URLS.length;
+
+            if (!audioEl) {
+                setupAudioElement();
+            }
+
+            const targetUrl = RADIO_STREAM_URLS[activeStreamIndex];
+
+            try {
+                setStreamStatus(`Conectando ${getStreamLabel(activeStreamIndex).toLowerCase()}...`, "text-neon-blue");
+                setVisualPlayingState(true);
+
+                const cacheBuster = targetUrl.includes("?") ? "&" : "?";
+                audioEl.pause();
+                audioEl.src = `${targetUrl}${cacheBuster}_cb=${Date.now()}`;
+                audioEl.volume = isMuted ? 0 : currentVolume;
+                audioEl.muted = isMuted;
+                audioEl.load();
+
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    await playPromise;
+                }
+                showToast(`📻 EN VIVO • ${getStreamLabel(activeStreamIndex)} 94.5 FM`);
+            } catch (err) {
+                handleStreamInterruption(`Probando ${getStreamLabel((activeStreamIndex + 1) % RADIO_STREAM_URLS.length).toLowerCase()}...`);
+            }
+        }
+
+        function stopAllAudio() {
+            clearReconnectTimer();
+            reconnectAttempts = 0;
+            isUsingFallbackAudio = false;
+            stopAmbientRadioSignal();
+
+            if (audioEl) {
+                try {
+                    audioEl.pause();
+                    audioEl.removeAttribute("src");
+                    audioEl.load();
+                } catch (_) {}
+            }
+            setVisualPlayingState(false);
+            setStreamStatus("Señal en pausa · Haz clic en Play para escuchar", "text-slate-400");
+        }
+
+        function reconnectStream() {
+            if (!isPlaying) {
+                isPlaying = true;
+            }
+            reconnectAttempts = 0;
+            const nextIdx = (activeStreamIndex + 1) % RADIO_STREAM_URLS.length;
+            showToast(`🔄 Cambiando a ${getStreamLabel(nextIdx)}...`);
+            startLiveStream(nextIdx);
+        }
+
+        function initAudioEngine() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(isMuted ? 0 : currentVolume * 0.15, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+        }
+
+        function startAmbientRadioSignal() {
+            initAudioEngine();
+            stopAmbientRadioSignal();
+
+            const chords = [
+                [261.63, 329.63, 392.00, 493.88],
+                [220.00, 261.63, 329.63, 392.00],
+                [174.61, 220.00, 261.63, 349.23],
+                [196.00, 246.94, 293.66, 392.00]
+            ];
+            let step = 0;
+
+            const playChord = () => {
+                if (!isPlaying || !isUsingFallbackAudio || !audioCtx) return;
+                const now = audioCtx.currentTime;
+                const chord = chords[step % chords.length];
+                step++;
+
+                chord.forEach(freq => {
+                    const osc = audioCtx.createOscillator();
+                    const noteGain = audioCtx.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    noteGain.gain.setValueAtTime(0.0001, now);
+                    noteGain.gain.exponentialRampToValueAtTime(0.22, now + 0.6);
+                    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.6);
+
+                    osc.connect(noteGain);
+                    noteGain.connect(masterGain);
+
+                    osc.start(now);
+                    osc.stop(now + 2.7);
+                });
+            };
+
+            playChord();
+            padInterval = setInterval(playChord, 2600);
+        }
+
+        function stopAmbientRadioSignal() {
+            if (padInterval) {
+                clearInterval(padInterval);
+                padInterval = null;
+            }
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                stopTop10PreviewAudio();
+                startLiveStream(0);
+            } else {
+                stopAllAudio();
+            }
+        }
+
+        function setVolume(val) {
+            const parsed = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+            currentVolume = parsed / 100;
+            isMuted = currentVolume === 0;
+
+            document.getElementById("card-volume-slider").value = parsed;
+            document.getElementById("sticky-volume-slider").value = parsed;
+            document.getElementById("vol-percentage").textContent = `${parsed}%`;
+
+            updateVolumeIcons();
+
+            if (audioEl) {
+                audioEl.volume = isMuted ? 0 : currentVolume;
+                audioEl.muted = isMuted;
+            }
+            if (previewAudioEl) {
+                previewAudioEl.volume = isMuted ? 0 : currentVolume;
+                previewAudioEl.muted = isMuted;
+            }
+
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(isMuted ? 0 : currentVolume * 0.15, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const targetVal = isMuted ? 0 : Math.round(currentVolume * 100) || 75;
+            if (!isMuted && currentVolume === 0) currentVolume = 0.75;
+
+            document.getElementById("card-volume-slider").value = targetVal;
+            document.getElementById("sticky-volume-slider").value = targetVal;
+            document.getElementById("vol-percentage").textContent = `${targetVal}%`;
+
+            updateVolumeIcons();
+
+            if (audioEl) {
+                audioEl.volume = isMuted ? 0 : currentVolume;
+                audioEl.muted = isMuted;
+            }
+            if (previewAudioEl) {
+                previewAudioEl.volume = isMuted ? 0 : currentVolume;
+                previewAudioEl.muted = isMuted;
+            }
+
+            if (masterGain && audioCtx) {
+                masterGain.gain.setTargetAtTime(isMuted ? 0 : currentVolume * 0.15, audioCtx.currentTime, 0.05);
+            }
+        }
+
+        function updateVolumeIcons() {
+            const iconClass = isMuted ? "fa-solid fa-volume-xmark text-neon-red text-sm" : "fa-solid fa-volume-high text-sm";
+            document.getElementById("card-vol-icon").className = iconClass;
+            document.getElementById("sticky-vol-icon").className = iconClass;
+        }
+
+        function cycleDemoTrack() {
+            const ordered = getSortedTop10Tracks();
+            if (!ordered.length) return;
+            currentTrackIndex = (currentTrackIndex + 1) % ordered.length;
+            const t = ordered[currentTrackIndex];
+            const label = `${t.artist} - ${t.title} (En Vivo 94.5)`;
+            document.getElementById("now-playing-track").textContent = label;
+            document.getElementById("sticky-track-name").textContent = label;
+            showToast(`🎶 Sonando: ${t.artist} - ${t.title}`);
+        }
+
+        function stopTop10PreviewAudio() {
+            activePreviewSongId = null;
+            if (previewAudioEl) {
+                try {
+                    previewAudioEl.pause();
+                    previewAudioEl.removeAttribute("src");
+                    previewAudioEl.load();
+                } catch (_) {}
+            }
+        }
+
+        function playSynthPreview(song, rankPos) {
+            initAudioEngine();
+            const now = audioCtx.currentTime;
+            const notes = [song.freq, song.freq * 1.25, song.freq * 1.5];
+
+            notes.forEach((f, idx) => {
+                const startAt = now + idx * 0.22;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(f, startAt);
+
+                gain.gain.setValueAtTime(0.0001, startAt);
+                gain.gain.exponentialRampToValueAtTime(isMuted ? 0.0001 : Math.max(0.04, currentVolume * 0.2), startAt + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.35);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(startAt);
+                osc.stop(startAt + 0.36);
+            });
+
+            activePreviewSongId = null;
+            renderTop10();
+            const label = `${song.artist} - ${song.title} (Vista previa #${rankPos})`;
+            document.getElementById("now-playing-track").textContent = label;
+            document.getElementById("sticky-track-name").textContent = label;
+            showToast(`🎧 Reproduciendo vista previa: #${rankPos} ${song.title} - ${song.artist}`);
+        }
+
+        function toggleTopSongPlayback(songId) {
+            const ordered = getSortedTop10Tracks();
+            const rankIndex = ordered.findIndex(s => s.id === songId);
+            if (rankIndex === -1) return;
+            const song = ordered[rankIndex];
+            const rankPos = rankIndex + 1;
+
+            if (activePreviewSongId === songId && previewAudioEl && !previewAudioEl.paused) {
+                stopTop10PreviewAudio();
+                renderTop10();
+                showToast(`⏸️ Pausado: ${song.title} - ${song.artist}`);
+                return;
+            }
+
+            if (isPlaying) {
+                stopAllAudio();
+                isPlaying = false;
+            }
+
+            if (song.audioUrl && previewAudioEl) {
+                activePreviewSongId = songId;
+                renderTop10();
+                previewAudioEl.src = song.audioUrl;
+                previewAudioEl.volume = isMuted ? 0 : currentVolume;
+                previewAudioEl.muted = isMuted;
+                previewAudioEl.play().then(() => {
+                    const label = `${song.artist} - ${song.title} (#${rankPos} Top 10)`;
+                    document.getElementById("now-playing-track").textContent = label;
+                    document.getElementById("sticky-track-name").textContent = label;
+                    showToast(`▶️ Reproduciendo: #${rankPos} ${song.title} - ${song.artist}`);
+                }).catch(() => {
+                    playSynthPreview(song, rankPos);
+                });
+            } else {
+                playSynthPreview(song, rankPos);
+            }
+        }
+
+        // ==================== PARRILLA DE PROGRAMACIÓN ====================
+        function switchSchedule(dayKey) {
+            currentDayTab = dayKey;
+            document.querySelectorAll(".sched-tab").forEach(tab => {
+                if (tab.dataset.day === dayKey) {
+                    tab.className = "sched-tab px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-neon-red to-neon-orange text-white shadow transition cursor-pointer";
+                } else {
+                    tab.className = "sched-tab px-3.5 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer";
+                }
+            });
+            renderSchedule(dayKey);
+        }
+
+        function renderSchedule(dayKey) {
+            const grid = document.getElementById("schedule-grid");
+            const programs = scheduleData[dayKey] || [];
+            const autoProg = findAutoLiveProgram(new Date());
+            const currentLiveId = activeLiveProgramId || (autoProg && autoProg.id);
+
+            grid.innerHTML = programs.map((prog, idx) => {
+                const progId = `${dayKey}-${idx}`;
+                const isLiveNow = currentLiveId === progId;
+
+                return `
+                    <article class="rounded-3xl p-6 border transition-all duration-300 flex flex-col justify-between ${isLiveNow ? 'bg-gradient-to-br from-studio-900 to-neon-red/10 border-neon-red/60 shadow-xl glow-red' : 'bg-studio-900 border-white/10 hover:border-white/25'}">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold text-neon-blue bg-neon-blue/10 px-3 py-1 rounded-lg">
+                                    <i class="fa-regular fa-clock mr-1"></i> ${escapeHTML(prog.time)}
+                                </span>
+                                ${isLiveNow ? `
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neon-red text-white text-[10px] font-black uppercase tracking-wider">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                                        EN VIVO
+                                    </span>
+                                ` : ''}
+                            </div>
+                            <h3 class="font-display text-xl font-extrabold text-white leading-snug">${escapeHTML(prog.title)}</h3>
+                            <p class="text-xs font-semibold text-neon-orange mt-1">
+                                <i class="fa-solid fa-microphone mr-1"></i> ${escapeHTML(prog.host)}
+                            </p>
+                            <p class="text-sm text-slate-400 mt-3 leading-relaxed">${escapeHTML(prog.desc)}</p>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/5 flex justify-end">
+                            <button type="button" onclick="handleManualProgramChange('${progId}')" class="text-[11px] font-bold text-neon-blue hover:underline cursor-pointer">
+                                Marcar como en vivo
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // ==================== TOP 10 MUSICAL REORDENABLE POR VOTOS ====================
+        function getSortedTop10Tracks() {
+            return [...top10Tracks]
+                .sort((a, b) => b.votes - a.votes)
+                .slice(0, 10);
+        }
+
+        function renderTop10() {
+            const container = document.getElementById("top10-list");
+            const orderedTracks = getSortedTop10Tracks();
+
+            container.innerHTML = orderedTracks.map((track, idx) => {
+                const pos = idx + 1;
+                const hasVoted = votedTracks.has(track.id);
+                const isVoting = votingInProgress.has(track.id);
+                const isTop3 = pos <= 3;
+                const isSongPlaying = activePreviewSongId === track.id && previewAudioEl && !previewAudioEl.paused;
+
+                return `
+                    <div class="p-4 rounded-2xl bg-studio-900 border ${isTop3 ? 'border-neon-blue/30' : 'border-white/10'} hover:border-neon-red/40 transition flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center font-display font-black text-lg shrink-0 ${pos === 1 ? 'bg-gradient-to-br from-amber-400 to-neon-orange text-studio-950 shadow-lg' : isTop3 ? 'bg-neon-blue/15 text-neon-blue border border-neon-blue/30' : 'bg-studio-800 text-slate-300'}">
+                                #${pos}
+                            </div>
+
+                            <button type="button" onclick="toggleTopSongPlayback('${track.id}')" title="${isSongPlaying ? 'Pausar canción' : 'Reproducir canción'}" class="w-10 h-10 rounded-full ${isSongPlaying ? 'bg-neon-orange' : 'bg-studio-800 hover:bg-neon-red'} text-white flex items-center justify-center shrink-0 transition cursor-pointer">
+                                <i class="fa-solid ${isSongPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
+                            </button>
+
+                            <div class="min-w-0">
+                                <h3 class="font-display font-bold text-white text-sm sm:text-base truncate">${escapeHTML(track.title)}</h3>
+                                <p class="text-xs text-slate-400 truncate">
+                                    <span class="text-slate-200 font-semibold">${escapeHTML(track.artist)}</span> · ${escapeHTML(track.genre)}
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" ${isVoting ? 'disabled' : ''} onclick="voteSong('${track.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-2 shrink-0 transition cursor-pointer ${hasVoted ? 'bg-neon-red text-white shadow-md' : 'bg-studio-800 hover:bg-studio-700 text-slate-200 border border-white/10'} ${isVoting ? 'opacity-70' : ''}">
+                            <i class="fa-solid ${isVoting ? 'fa-spinner fa-spin' : 'fa-heart'} ${hasVoted ? 'text-white' : 'text-neon-red'}"></i>
+                            <span>${hasVoted ? 'Votado' : (isVoting ? 'Enviando...' : 'Votar')}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-black/30 font-mono text-[11px]">${track.votes}</span>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function voteSong(songId) {
+            if (votedTracks.has(songId)) {
+                showToast("Ya registraste tu voto por esta canción.");
+                return;
+            }
+            if (votingInProgress.has(songId)) return;
+
+            const song = top10Tracks.find(s => s.id === songId);
+            if (!song) return;
+
+            votingInProgress.add(songId);
+            renderTop10();
+
+            try {
+                const updatedVotes = await incrementVoteInFirebase(song);
+                song.votes = updatedVotes;
+                top10VotesMap[song.id] = song.votes;
+                saveTop10Votes();
+
+                votedTracks.add(songId);
+                saveUserVotedIds();
+
+                const newRank = getSortedTop10Tracks().findIndex(s => s.id === songId) + 1;
+                showToast(`❤️ ¡Voto guardado para todos! "${song.title}" está en el #${newRank} (${song.votes} votos)`);
+                setTop10SyncStatus("Voto guardado en vivo en la nube", false);
+            } catch (_) {
+                song.votes += 1;
+                top10VotesMap[song.id] = song.votes;
+                saveTop10Votes();
+                votedTracks.add(songId);
+                saveUserVotedIds();
+                showToast(`❤️ Voto registrado localmente para "${song.title}"`);
+                setTop10SyncStatus("No se pudo escribir en Firebase; revisa las reglas de la base de datos", true);
+            } finally {
+                votingInProgress.delete(songId);
+                renderTop10();
+            }
+        }
+
+        // ==================== CABINA INTERACTIVA Y MURO ====================
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderListenersWall() {
+            const wall = document.getElementById("listeners-wall");
+            const counter = document.getElementById("wall-counter");
+            if (!wall || !counter) return;
+
+            counter.textContent = `${listenerMessages.length} mensajes en vivo`;
+
+            wall.innerHTML = listenerMessages.map(item => `
+                <div class="p-3.5 rounded-2xl bg-studio-950 border border-white/10 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-xs text-neon-blue">${escapeHTML(item.name)} <span class="text-slate-500 font-normal">· ${escapeHTML(item.sector)}</span></span>
+                        <span class="text-[10px] text-slate-500">${escapeHTML(item.time)}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">"${escapeHTML(item.msg)}"</p>
+                </div>
+            `).join("");
+        }
+
+        function showWhatsAppConfirmationBox(waUrl, senderName) {
+            const wallContainer = document.getElementById("listeners-wall");
+            if (!wallContainer || !wallContainer.parentNode) return;
+
+            let box = document.getElementById("wa-send-confirmation");
+            if (!box) {
+                box = document.createElement("div");
+                box.id = "wa-send-confirmation";
+                box.className = "mb-3 p-3.5 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200 flex flex-wrap items-center justify-between gap-3";
+                wallContainer.parentNode.insertBefore(box, wallContainer);
+            }
+
+            box.innerHTML = `
+                <div>
+                    <p class="font-bold text-emerald-300">✅ Enviado al muro (${escapeHTML(senderName)})</p>
+                    <p class="text-[11px] text-emerald-100/80">Si WhatsApp no se abrió automáticamente en Google Sites, pulsa el botón:</p>
+                </div>
+                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold inline-flex items-center gap-1.5 shrink-0">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Abrir WhatsApp</span>
+                </a>
+            `;
+        }
+
+        function submitCabinaMessage(event, source) {
+            event.preventDefault();
+
+            const nameEl = document.getElementById(`${source}-name`);
+            const sectorEl = document.getElementById(`${source}-sector`);
+            const msgEl = document.getElementById(`${source}-msg`);
+
+            const name = nameEl.value.trim();
+            const sector = sectorEl.value.trim();
+            const msg = msgEl.value.trim();
+
+            if (!name || !sector || !msg) return;
+
+            listenerMessages.unshift({
+                name,
+                sector,
+                msg,
+                time: "Enviado · Justo ahora"
+            });
+            saveListenerMessages();
+            renderListenersWall();
+
+            const cleanPhone = String(CABINA_WHATSAPP || "").replace(/\D/g, "");
+            const waText = `📻 *SALUDO / PETICIÓN - RADIO MONTALBANERA 94.5 FM*\n\n` +
+                           `👤 *Oyente:* ${name}\n` +
+                           `📍 *Sector/Ciudad:* ${sector}\n` +
+                           `🎶 *Mensaje al aire:* ${msg}\n\n` +
+                           `_Enviado desde radiomontalbanera945.com_`;
+            const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}`;
+
+            showWhatsAppConfirmationBox(waUrl, name);
+
+            try {
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            } catch (_) {}
+
+            nameEl.value = "";
+            sectorEl.value = "";
+            msgEl.value = "";
+            if (source === "modal") closeCabinaModal();
+
+            showToast("🎙️ ¡Mensaje enviado al muro y listo para WhatsApp!");
+        }
+
+        // ==================== PAUTA PUBLICITARIA WHATSAPP ====================
+        function quoteAdPlan(planName) {
+            const cleanPhone = String(CABINA_WHATSAPP || "").replace(/\D/g, "");
+            const waText = `📢 *SOLICITUD DE PAUTA PUBLICITARIA - 94.5 FM*\n\n` +
+                           `Hola equipo comercial de *Radio Montalbanera 94.5 FM*, me interesa recibir información y tarifas sobre el *${planName}* para promocionar mi negocio.`;
+            const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waText)}`;
+            try {
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            } catch (_) {
+                window.location.href = waUrl;
+            }
+        }
+
+        // ==================== UTILIDADES DE INTERFAZ ====================
+        function openCabinaModal() {
+            const modal = document.getElementById("cabina-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeCabinaModal() {
+            const modal = document.getElementById("cabina-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        function shareStation() {
+            const shareText = "📻 Escucha en vivo Radio Montalbanera 94.5 FM - ¡La señal que te conecta!";
+            if (navigator.share) {
+                navigator.share({
+                    title: "Radio Montalbanera 94.5 FM",
+                    text: shareText,
+                    url: window.location.href
+                }).catch(() => {});
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(`${shareText} ${window.location.href}`).catch(() => {});
+                showToast("📋 Enlace de Radio Montalbanera 94.5 FM copiado al portapapeles");
+            } else {
+                showToast("📋 Radio Montalbanera 94.5 FM - ¡La señal que te conecta!");
+            }
+        }
+
+        function showToast(text) {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = "px-4 py-3 rounded-2xl bg-studio-800 border border-white/15 text-white text-xs font-bold shadow-2xl flex items-center gap-2 transition-all duration-300";
+            toast.innerHTML = `<span>${escapeHTML(text)}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-8px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
