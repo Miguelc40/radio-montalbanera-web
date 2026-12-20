@@ -828,6 +828,16 @@
         // Base de datos compartida en Firebase Realtime Database
         const FIREBASE_DB_URL = "https://radio-montalbanera-945-default-rtdb.firebaseio.com";
         const FIREBASE_VOTES_ENDPOINT = `${FIREBASE_DB_URL}/top10Votes.json`;
+        const FIREBASE_WALL_ENDPOINT = `${FIREBASE_DB_URL}/cabinWall.json`;
+        const MAX_WALL_MESSAGES = 40;
+        const WALL_COOLDOWN_MS = 60000; // 1 mensaje por minuto por navegador
+        const STORAGE_KEY_WALL_LAST_SENT = "montalbanera_945_wall_last_sent_v1";
+        // Lista básica de palabras no permitidas (puedes agregar o quitar términos aquí)
+        const WALL_BLOCKED_WORDS = [
+            "puta", "puto", "pendejo", "pendeja", "marico", "marica",
+            "coño", "verga", "carajo", "malparido", "malparida", "gonorrea",
+            "hp", "hpta", "estafa", "scam", "casino", "apuestas", "porno", "xxx"
+        ];
 
         const STORAGE_KEY_WALL = "montalbanera_945_wall_v1";
         const STORAGE_KEY_TOP10_VOTES = "montalbanera_945_top10_votes_v2";
@@ -1293,8 +1303,10 @@
             renderListenersWall();
 
             syncVotesFromFirebase();
+            syncWallFromFirebase();
             setInterval(() => updateLiveProgramByClock(true), 60000);
             setInterval(syncVotesFromFirebase, 15000);
+            setInterval(syncWallFromFirebase, 12000);
         });
 
         // ==================== MOTOR DE AUDIO HTML5 + RESPALDO ====================
@@ -1867,6 +1879,34 @@
                 .replace(/"/g, "&quot;");
         }
 
+        function formatWallTime(timestamp) {
+            if (!timestamp) return "En vivo";
+            const diffSec = Math.max(0, Math.floor((Date.now() - timestamp) / 1000));
+            if (diffSec < 60) return "Justo ahora";
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `Hace ${diffMin} min`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `Hace ${diffHr} h`;
+            return new Date(timestamp).toLocaleDateString("es-VE", { day: "2-digit", month: "short" });
+        }
+
+        function sanitizeWallMessage(raw) {
+            if (!raw || typeof raw !== "object") return null;
+            const name = String(raw.name || "").trim().slice(0, 60);
+            const sector = String(raw.sector || "").trim().slice(0, 60);
+            const msg = String(raw.msg || "").trim().slice(0, 280);
+            if (!name || !msg) return null;
+            const createdAt = typeof raw.createdAt === "number" ? raw.createdAt : Date.now();
+            return {
+                id: raw.id || `${createdAt}_${name.slice(0, 8)}`,
+                name,
+                sector: sector || "Oyente",
+                msg,
+                createdAt,
+                time: formatWallTime(createdAt)
+            };
+        }
+
         function renderListenersWall() {
             const wall = document.getElementById("listeners-wall");
             const counter = document.getElementById("wall-counter");
@@ -1878,11 +1918,60 @@
                 <div class="p-3.5 rounded-2xl bg-studio-950 border border-white/10 space-y-1">
                     <div class="flex items-center justify-between gap-2">
                         <span class="font-display font-bold text-xs text-neon-blue">${escapeHTML(item.name)} <span class="text-slate-500 font-normal">· ${escapeHTML(item.sector)}</span></span>
-                        <span class="text-[10px] text-slate-500">${escapeHTML(item.time)}</span>
+                        <span class="text-[10px] text-slate-500">${escapeHTML(formatWallTime(item.createdAt) || item.time || "En vivo")}</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">"${escapeHTML(item.msg)}"</p>
                 </div>
             `).join("");
+        }
+
+        async function syncWallFromFirebase() {
+            try {
+                const res = await fetch(`${FIREBASE_WALL_ENDPOINT}?orderBy="createdAt"&limitToLast=${MAX_WALL_MESSAGES}`, { cache: "no-store" });
+                let data = null;
+                if (res.ok) {
+                    data = await res.json();
+                } else {
+                    const fallbackRes = await fetch(FIREBASE_WALL_ENDPOINT, { cache: "no-store" });
+                    if (!fallbackRes.ok) return;
+                    data = await fallbackRes.json();
+                }
+
+                if (!data || typeof data !== "object") return;
+
+                const parsed = Object.entries(data)
+                    .map(([key, val]) => sanitizeWallMessage({ ...(val || {}), id: key }))
+                    .filter(Boolean)
+                    .sort((a, b) => b.createdAt - a.createdAt)
+                    .slice(0, MAX_WALL_MESSAGES);
+
+                if (parsed.length > 0) {
+                    listenerMessages.length = 0;
+                    listenerMessages.push(...parsed);
+                    saveListenerMessages();
+                    renderListenersWall();
+                }
+            } catch (_) {}
+        }
+
+        async function publishWallMessageToFirebase(entry) {
+            const res = await fetch(FIREBASE_WALL_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: entry.name,
+                    sector: entry.sector,
+                    msg: entry.msg,
+                    createdAt: entry.createdAt
+                })
+            });
+            if (!res.ok) {
+                throw new Error("No se pudo guardar el mensaje en Firebase");
+            }
+            const json = await res.json();
+            if (json && json.name) {
+                entry.id = json.name;
+            }
         }
 
         function showWhatsAppConfirmationBox(waUrl, senderName) {
@@ -1909,27 +1998,88 @@
             `;
         }
 
-        function submitCabinaMessage(event, source) {
+        function normalizeForFilter(text) {
+            return String(text || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[̀-ͯ]/g, "");
+        }
+
+        function hasBlockedWords(text) {
+            const normalized = normalizeForFilter(text);
+            return WALL_BLOCKED_WORDS.some(word => {
+                const cleanWord = normalizeForFilter(word);
+                const regex = new RegExp(`(^|[^a-z0-9])${cleanWord}([^a-z0-9]|$)`, "i");
+                return regex.test(normalized);
+            });
+        }
+
+        function getWallCooldownRemainingSec() {
+            try {
+                const lastSent = parseInt(window.localStorage.getItem(STORAGE_KEY_WALL_LAST_SENT) || "0", 10);
+                if (!lastSent) return 0;
+                const remaining = WALL_COOLDOWN_MS - (Date.now() - lastSent);
+                return remaining > 0 ? Math.ceil(remaining / 1000) : 0;
+            } catch (_) {
+                return 0;
+            }
+        }
+
+        function markWallSentNow() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY_WALL_LAST_SENT, String(Date.now()));
+            } catch (_) {}
+        }
+
+        async function submitCabinaMessage(event, source) {
             event.preventDefault();
 
             const nameEl = document.getElementById(`${source}-name`);
             const sectorEl = document.getElementById(`${source}-sector`);
             const msgEl = document.getElementById(`${source}-msg`);
 
-            const name = nameEl.value.trim();
-            const sector = sectorEl.value.trim();
-            const msg = msgEl.value.trim();
+            const name = nameEl.value.trim().slice(0, 60);
+            const sector = sectorEl.value.trim().slice(0, 60);
+            const msg = msgEl.value.trim().slice(0, 280);
 
             if (!name || !sector || !msg) return;
 
-            listenerMessages.unshift({
+            // Límite de envío: 1 mensaje por minuto
+            const waitSec = getWallCooldownRemainingSec();
+            if (waitSec > 0) {
+                showToast(`⏳ Espera ${waitSec} segundos antes de enviar otro saludo al muro.`);
+                return;
+            }
+
+            // Filtro básico de palabras no permitidas
+            if (hasBlockedWords(`${name} ${sector} ${msg}`)) {
+                showToast("🚫 Tu mensaje contiene palabras no permitidas en el muro de cabina.");
+                return;
+            }
+
+            markWallSentNow();
+
+            const newEntry = {
                 name,
                 sector,
                 msg,
+                createdAt: Date.now(),
                 time: "Enviado · Justo ahora"
-            });
+            };
+
+            listenerMessages.unshift(newEntry);
+            if (listenerMessages.length > MAX_WALL_MESSAGES) {
+                listenerMessages.length = MAX_WALL_MESSAGES;
+            }
             saveListenerMessages();
             renderListenersWall();
+
+            try {
+                await publishWallMessageToFirebase(newEntry);
+                await syncWallFromFirebase();
+            } catch (_) {
+                showToast("⚠️ Publicado localmente; revisa las reglas de cabinWall en Firebase.");
+            }
 
             const cleanPhone = String(CABINA_WHATSAPP || "").replace(/\D/g, "");
             const waText = `📻 *SALUDO / PETICIÓN - RADIO MONTALBANERA 94.5 FM*\n\n` +
