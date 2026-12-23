@@ -12,6 +12,11 @@
     <meta property="og:url" content="https://radiomontalbanera.com/">
     <meta property="og:title" content="Radio Montalbanera 94.5 FM | ¡La señal que te conecta!">
     <meta property="og:description" content="Escucha nuestra señal en vivo las 24 horas desde Montalbán, Carabobo, vota en el Top 10 Musical y envía tu saludo a cabina.">
+    <meta property="og:image" content="https://radiomontalbanera.com/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://radiomontalbanera.com/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Radio Montalbanera 94.5 FM">
     <meta property="og:locale" content="es_VE">
 
@@ -20,6 +25,11 @@
     <meta name="twitter:url" content="https://radiomontalbanera.com/">
     <meta name="twitter:title" content="Radio Montalbanera 94.5 FM | ¡La señal que te conecta!">
     <meta name="twitter:description" content="Escucha nuestra señal en vivo las 24 horas desde Montalbán, Carabobo, vota en el Top 10 Musical y envía tu saludo a cabina.">
+    <meta name="twitter:image" content="https://radiomontalbanera.com/og-image.jpg">
+
+    <!-- Favicon / Ícono en pestaña y buscador -->
+    <link rel="icon" type="image/jpeg" href="https://radiomontalbanera.com/og-image.jpg">
+    <link rel="apple-touch-icon" href="https://radiomontalbanera.com/og-image.jpg">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -830,7 +840,7 @@
         const FIREBASE_VOTES_ENDPOINT = `${FIREBASE_DB_URL}/top10Votes.json`;
         const FIREBASE_WALL_ENDPOINT = `${FIREBASE_DB_URL}/cabinWall.json`;
         const MAX_WALL_MESSAGES = 40;
-        const WALL_COOLDOWN_MS = 60000; // 1 mensaje por minuto por navegador
+        const WALL_COOLDOWN_MS = 30000; // 30 segundos entre mensajes por navegador
         const STORAGE_KEY_WALL_LAST_SENT = "montalbanera_945_wall_last_sent_v1";
         // Lista básica de palabras no permitidas (puedes agregar o quitar términos aquí)
         const WALL_BLOCKED_WORDS = [
